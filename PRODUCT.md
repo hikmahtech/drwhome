@@ -31,7 +31,12 @@ links:
 disclosure: Built by Hikmah Technologies.
 link_wanted: true                      # the tools are free, no account
 voice: plain and technical; answer the question first, name the tool last; one tool per post, never "suite" or "platform"
-channels: [linkedin-page, facebook, bluesky, devto, medium]   # developer audience: devto and bluesky first
+channels: []
+not_channels: [linkedin-page, facebook, bluesky, x]
+hold: Retired on 2026-12-20 (owner's decision). No blog posts, page copy, social posts or teasers.
+# Retired (owner, 2026-12-20): drwho.me is closed. `hold` keeps Content from planning anything,
+# `channels: []` with `not_channels` keeps every company account out (X too, which Content adds to
+# every product), and Product's registry row is retired, so no review, issue or indexing request.
 # Company accounts only (owner, 2026-10-22): never the personal LinkedIn (`linkedin`) or a personal
 # Facebook profile. devto and medium are personal-name accounts: how-to articles only, with the
 # product only as the canonical link.
