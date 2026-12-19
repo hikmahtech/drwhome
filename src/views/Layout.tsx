@@ -1,6 +1,7 @@
 import { getContext } from "hono/context-storage";
 import type { Child } from "hono/jsx";
 import { mustAskConsent } from "../server/consent";
+import { closed } from "../shutdown";
 
 type Props = {
   title: string;
@@ -62,7 +63,7 @@ export function Layout({ title, description, path, script, children }: Props) {
             </a>
             <nav aria-label="Main">
               <a href="/tools">Tools</a>
-              <a href="/mcp">MCP server</a>
+              {closed() ? null : <a href="/mcp">MCP server</a>}
               <a href="/about">About</a>
             </nav>
           </div>

@@ -1,3 +1,4 @@
+import { MCP_CLOSED_MESSAGE, closed } from "../../shutdown";
 import { Layout } from "../Layout";
 
 export type McpTool = { name: string; description: string; slug?: string };
@@ -15,6 +16,26 @@ function firstSentence(s: string): string {
 }
 
 export function Mcp({ mcpTools }: { mcpTools: McpTool[] | null }) {
+  if (closed()) {
+    return (
+      <Layout
+        title="MCP server (closed) — drwho.me"
+        description="The drwho.me MCP server is closed. The same tools stay free in a browser."
+        path="/mcp"
+      >
+        <header class="tool-head no-n">
+          <div class="t">
+            <span class="label">Closed</span>
+            <h1>The MCP server is closed</h1>
+            <p>{MCP_CLOSED_MESSAGE}</p>
+            <p>
+              <a href="/tools">Use the tools in a browser</a>
+            </p>
+          </div>
+        </header>
+      </Layout>
+    );
+  }
   return (
     <Layout
       title="MCP server — drwho.me"
