@@ -1,5 +1,10 @@
 # drwho.me
 
+> **Shut down on 2026-12-20 (owner's decision), site kept.** The free tools in the browser stay
+> up. The hosted MCP endpoint is closed (`POST /mcp/mcp` answers 410, see `src/shutdown.ts`), and
+> the paid Domain Posture products this site pointed at are no longer offered. The MCP sections
+> below describe the server as it was; the stdio image still builds.
+
 [![drwhome MCP server](https://glama.ai/mcp/servers/hikmahtech/drwhome/badges/score.svg)](https://glama.ai/mcp/servers/hikmahtech/drwhome)
 
 Free tools for domains, mail and the web, and a free MCP server that gives the same tools to AI

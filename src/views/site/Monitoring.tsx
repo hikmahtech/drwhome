@@ -1,3 +1,4 @@
+import { PAID_CLOSED_MESSAGE, closed } from "../../shutdown";
 import { Layout } from "../Layout";
 
 const COVERS: [string, string][] = [
@@ -25,12 +26,19 @@ export function Monitoring() {
     >
       <header class="tool-head no-n">
         <div class="t">
-          <span class="label">Paid, on our sister site, domainposture.com</span>
+          <span class="label">
+            {closed() ? "No longer offered" : "Paid, on our sister site, domainposture.com"}
+          </span>
           <h1>Scheduled monitoring and evidence packs</h1>
           <p>
             The checks on drwho.me are a single look, right now. Domain Posture can run them again
             on its own, watch for change, and hand you a signed record when someone asks for proof.
           </p>
+          {closed() ? (
+            <p>
+              <b>{PAID_CLOSED_MESSAGE}</b> This page describes what they were.
+            </p>
+          ) : null}
         </div>
       </header>
       <div class="bench">
@@ -52,15 +60,17 @@ export function Monitoring() {
               </div>
             ))}
           </dl>
-          <aside class="more">
-            <div>
-              <h2>See monitoring on domainposture.com.</h2>
-              <p>This link leaves drwho.me and opens domainposture.com.</p>
-            </div>
-            <a href="/go/monitoring?from=monitoring" rel="noopener">
-              Continue to domainposture.com
-            </a>
-          </aside>
+          {closed() ? null : (
+            <aside class="more">
+              <div>
+                <h2>See monitoring on domainposture.com.</h2>
+                <p>This link leaves drwho.me and opens domainposture.com.</p>
+              </div>
+              <a href="/go/monitoring?from=monitoring" rel="noopener">
+                Continue to domainposture.com
+              </a>
+            </aside>
+          )}
           <div class="prose">
             <h2>What stays here</h2>
             <p>

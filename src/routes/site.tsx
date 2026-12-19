@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { isReady } from "../content/ready";
 import { tools } from "../content/tools";
+import { MCP_CLOSED_MESSAGE, closed } from "../shutdown";
 import { SITE } from "../views/Layout";
 import { About } from "../views/site/About";
 import type { McpTool } from "../views/site/Mcp";
@@ -90,7 +91,9 @@ site.get("/llms.txt", (c) => {
   const lines = [
     "# drwho.me",
     "",
-    "> Free network, email, DNS and developer tools, plus a free MCP server for AI agents.",
+    closed()
+      ? "> Free network, email, DNS and developer tools."
+      : "> Free network, email, DNS and developer tools, plus a free MCP server for AI agents.",
     "",
     "## Tools",
     "",
@@ -98,7 +101,9 @@ site.get("/llms.txt", (c) => {
     "",
     "## MCP",
     "",
-    `- [MCP server](${SITE}/mcp): ${SITE}/mcp/mcp — streamable HTTP, no key, 60 tool calls an hour.`,
+    closed()
+      ? `- ${MCP_CLOSED_MESSAGE}`
+      : `- [MCP server](${SITE}/mcp): ${SITE}/mcp/mcp — streamable HTTP, no key, 60 tool calls an hour.`,
     "",
   ];
   c.header("content-type", "text/plain; charset=utf-8");

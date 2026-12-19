@@ -2,6 +2,7 @@ import { StreamableHTTPTransport } from "@hono/mcp";
 import { Hono } from "hono";
 import { clientIp } from "../server/client-ip";
 import { createLimiter } from "../server/rate-limit";
+import { MCP_CLOSED_MESSAGE, closed } from "../shutdown";
 import {
   type McpCaller,
   callerId,
@@ -34,6 +35,13 @@ mcp.get("/mcp/mcp", (c) => {
 mcp.delete("/mcp/mcp", (c) => c.body(null, 405));
 
 mcp.post("/mcp/mcp", async (c) => {
+  // Closed (src/shutdown.ts): a plain JSON-RPC error, no server built, no tool run, no event sent.
+  if (closed()) {
+    return c.json(
+      { jsonrpc: "2.0", error: { code: -32000, message: MCP_CLOSED_MESSAGE }, id: null },
+      410,
+    );
+  }
   const ip = clientIp(c.req.raw.headers);
   const userAgent = c.req.header("user-agent") ?? null;
   // Read lazily: clientInfo is only known once initialize has been handled.
