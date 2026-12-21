@@ -1,5 +1,4 @@
-# The web app: site, API and the HTTP MCP endpoint. (The root Dockerfile is the stdio MCP
-# server that Glama builds; this one is what koyracloud runs.)
+# The closed site: the home page and the in-page tools. koyracloud runs this.
 FROM node:22-alpine AS build
 WORKDIR /app
 RUN corepack enable pnpm

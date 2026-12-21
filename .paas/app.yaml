@@ -6,15 +6,7 @@ port: 3000
 healthcheck: /healthz
 memory: "256M"
 # Public by nature: it is in the page source. Drives the GA4 tag and its CSP allowances.
+# The site is closed (20 December 2026) and needs no secret: do not add a `secrets:` block
+# (tests/unit/no-secrets.test.ts fails if one appears).
 env:
   GA_MEASUREMENT_ID: G-1FL5CW8C4R
-  # Public half of the key that proves to the MCP registry we own drwho.me. Served at
-  # /.well-known/mcp-registry-auth. The private half is outside the repo.
-  MCP_REGISTRY_AUTH: "v=MCPv1; k=ed25519; p=nH7rLb7hye3IjJ3n1hsZcJvk5TdeMS6KI6IyU7AfJH4="
-# Values are entered in the koyracloud UI, never committed. A secret listed here but not
-# entered is simply empty at runtime; the app warns at boot for each one (grep "is unset").
-secrets:
-  - IPINFO_TOKEN
-  # The MCP endpoint was closed on 2026-12-20 (src/shutdown.ts), so GA_MCP_MEASUREMENT_ID,
-  # GA_MCP_API_SECRET and MCP_CALLER_SALT are no longer read. Their values are still stored in
-  # koyracloud: deleting them there is the owner's step.

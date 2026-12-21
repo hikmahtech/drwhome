@@ -99,6 +99,13 @@ p {
 }
 
 /* Masthead */
+.closed-strip {
+  margin: 0;
+  padding: 8px var(--gutter);
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+}
 .mast {
   border-bottom: 3px solid var(--rule);
 }

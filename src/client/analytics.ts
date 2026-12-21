@@ -2,8 +2,7 @@
  * Google Analytics 4 with Consent Mode. Loaded only when the server put a measurement id on
  * <html data-ga>. No inline script, so the content security policy stays strict.
  *
- * What is sent: page views, which tool ran and whether it found a problem, and clicks on links
- * to Domain Posture. Never the domain, address or text a visitor typed.
+ * What is sent: page views, and which tool ran. Never the text a visitor typed.
  */
 type Gtag = (...args: unknown[]) => void;
 declare global {
@@ -52,16 +51,6 @@ if (id) {
   document.addEventListener("dw:tool", (e) => {
     const { tool, tone } = (e as CustomEvent<{ tool: string; tone: string }>).detail;
     gtag("event", "tool_executed", { tool_slug: tool, result_tone: tone });
-  });
-
-  document.addEventListener("click", (e) => {
-    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/go/"]');
-    if (!link) return;
-    const url = new URL(link.href);
-    gtag("event", "domain_posture_click", {
-      target: url.pathname.replace("/go/", ""),
-      from: url.searchParams.get("from") ?? "",
-    });
   });
 
   if (ask && !choice) showBar(gtag);

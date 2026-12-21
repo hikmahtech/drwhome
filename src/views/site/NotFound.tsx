@@ -1,24 +1,23 @@
+import { CLOSED_NOTICE, CONTACT_EMAIL } from "../../content/closed";
 import { Layout } from "../Layout";
 
-/**
- * For paths inside drwho.me's own space that miss (/go/<unknown>, /tools/<unknown>). The
- * site-wide catch-all still sends everything else to Domain Posture on purpose.
- */
+/** The closed page: every address this site no longer serves answers this, with status 404. */
 export function NotFound({ path }: { path: string }) {
   return (
     <Layout
-      title="Not found — drwho.me"
-      description="This page does not exist on drwho.me."
+      title="Closed — drwho.me"
+      description="This page is not served. drwho.me is closed."
       path={path}
     >
       <header class="tool-head no-n">
         <div class="t">
           <h1>Not found</h1>
-          <p>That page is not one of ours. Try the tools list instead.</p>
+          <p>{CLOSED_NOTICE}</p>
         </div>
       </header>
+      <p>Contact: {CONTACT_EMAIL}</p>
       <p>
-        <a href="/tools">Back to all tools</a>
+        <a href="/">Home</a> · <a href="/tools">All tools</a>
       </p>
     </Layout>
   );

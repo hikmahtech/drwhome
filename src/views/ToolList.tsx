@@ -1,21 +1,13 @@
-import { isReady } from "../content/ready";
 import { GROUPS, type Tool, toolNumber, tools } from "../content/tools";
 
 function Entry({ tool }: { tool: Tool }) {
-  const inner = (
-    <>
+  return (
+    <a class="entry" href={`/tools/${tool.slug}`}>
       <span class="n">{toolNumber(tool.slug)}</span>
       <span class="name">{tool.name}</span>
       <span class="sum">{tool.summary}</span>
-      <span class="runs">{tool.runs === "browser" ? "In your browser" : "On our server"}</span>
-    </>
-  );
-  return isReady(tool) ? (
-    <a class="entry" href={`/tools/${tool.slug}`}>
-      {inner}
+      <span class="runs">In your browser</span>
     </a>
-  ) : (
-    <div class="entry soon">{inner}</div>
   );
 }
 
