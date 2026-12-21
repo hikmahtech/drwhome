@@ -15,12 +15,6 @@ await build({
   chunkNames: "chunks/[name]-[hash]",
   format: "esm",
   platform: "browser",
-  // The check package is one file that also imports node:tls and whoiser for server-only checks.
-  alias: {
-    tls: "./src/client/_empty.ts",
-    "node:tls": "./src/client/_empty.ts",
-    whoiser: "./src/client/_empty.ts",
-  },
   target: "es2022",
   minify,
   sourcemap: !minify,

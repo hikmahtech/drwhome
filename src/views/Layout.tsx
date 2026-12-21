@@ -1,7 +1,7 @@
 import { getContext } from "hono/context-storage";
 import type { Child } from "hono/jsx";
+import { CLOSED_NOTICE } from "../content/closed";
 import { mustAskConsent } from "../server/consent";
-import { closed } from "../shutdown";
 
 type Props = {
   title: string;
@@ -56,6 +56,7 @@ export function Layout({ title, description, path, script, children }: Props) {
         {ga ? <script type="module" src="/js/analytics.js" /> : null}
       </head>
       <body>
+        <p class="closed-strip">{CLOSED_NOTICE}</p>
         <header class="mast">
           <div class="wrap">
             <a class="mark" href="/">
@@ -63,7 +64,6 @@ export function Layout({ title, description, path, script, children }: Props) {
             </a>
             <nav aria-label="Main">
               <a href="/tools">Tools</a>
-              {closed() ? null : <a href="/mcp">MCP server</a>}
               <a href="/about">About</a>
             </nav>
           </div>
@@ -71,9 +71,9 @@ export function Layout({ title, description, path, script, children }: Props) {
         <main class="wrap">{children}</main>
         <footer class="foot">
           <div class="wrap">
-            <span>Free tools. No account, no tracking of what you look up.</span>
+            <span>Free in-page tools. Nothing you type leaves your browser.</span>
             <span>
-              Made by the people behind <a href="/go/report?from=footer">Domain Posture</a>.
+              <a href="/privacy">Privacy</a>
             </span>
           </div>
         </footer>

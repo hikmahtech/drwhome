@@ -2,7 +2,7 @@
   "name": "drwho",
   "version": "0.1.0",
   "private": true,
-  "description": "drwho.me — free network and developer tools, and a free MCP server.",
+  "description": "drwho.me — closed site; free in-page developer tools only.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -14,19 +14,13 @@
     "start": "tsx src/server.ts",
     "test": "vitest run",
     "lint": "biome check .",
-    "format": "biome check --write .",
-    "manifests": "tsx scripts/gen-manifests.ts"
+    "format": "biome check --write ."
   },
   "dependencies": {
-    "@hikmahtech/dossier-checks": "^0.2.0",
-    "@hono/mcp": "^0.3.2",
     "@hono/node-server": "^1.13.7",
-    "@modelcontextprotocol/sdk": "^1.30.0",
     "hono": "^4.6.14",
     "tsx": "^4.19.2",
-    "ua-parser-js": "^2.0.10",
-    "undici": "^8.10.2",
-    "zod": "^4.6.5"
+    "ua-parser-js": "^2.0.10"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
